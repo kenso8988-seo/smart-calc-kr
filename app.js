@@ -138,7 +138,8 @@
 
     var deduction = earnedIncomeDeduction(gross);
     var personal = dependents * PERSONAL_DEDUCTION;
-    var taxBase = Math.max(0, gross - deduction - personal - insuranceYear - STANDARD_DEDUCTION);
+    var pensionYear = pension * 12; // 연금보험료공제: 근로자 부담 국민연금만
+    var taxBase = Math.max(0, gross - deduction - personal - pensionYear - STANDARD_DEDUCTION);
     var calculated = bracketTax(taxBase);
     var credit = earnedIncomeTaxCredit(calculated, gross);
     var incomeTax = Math.max(0, calculated - credit);
@@ -158,6 +159,7 @@
       employment: employment,
       insuranceMonth: insuranceMonth,
       insuranceYear: insuranceYear,
+      pensionYear: pensionYear,
       earnedDeduction: deduction,
       personalDeduction: personal,
       taxBase: taxBase,
@@ -436,7 +438,7 @@
       setText('div-invested', won(r.invested));
     } else {
       if (!hasValue('div-amount')) return;
-      r = C.dividend({ mode: 'amount', amount: read('div-amount'), yieldPct: read('div-yield') });
+      r = C.dividend({ mode: 'amount', amount: read('div-amount'), yieldPct: read('div-yield-input') });
       setText('div-invested-label', '투자금액');
       setText('div-invested', won(r.invested));
     }
@@ -447,7 +449,7 @@
     setText('div-gross-month', won(r.grossMonth));
     setText('div-tax', won(r.tax));
     setText('div-net-month', won(r.netMonth));
-    setText('div-yield', r.yieldPct.toFixed(2) + '%');
+    setText('div-yield-out', r.yieldPct.toFixed(2) + '%');
   }
 
   function setDivMode(mode) {
@@ -536,7 +538,7 @@
     bindCommaInputs(document);
     bind(['avg-qty', 'avg-price', 'avg-add-qty', 'avg-add-price', 'avg-current'], updateAvg);
     bind(['sal-annual', 'sal-meal', 'sal-deps'], updateSalary);
-    bind(['div-amount', 'div-yield', 'div-price', 'div-shares', 'div-dps'], updateDividend);
+    bind(['div-amount', 'div-yield-input', 'div-price', 'div-shares', 'div-dps'], updateDividend);
     bind(['ln-principal', 'ln-rate', 'ln-term', 'ln-unit', 'ln-method'], updateLoan);
     bind(['sv-start', 'sv-end', 'sv-pay', 'sv-bonus'], updateSeverance);
 
