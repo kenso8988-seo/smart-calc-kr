@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금융 계산기 5종 — 주식 물타기·연봉 실수령액·배당금·대출이자·퇴직금 | 스마트 계산기</title>
+<meta name="description" content="직장인과 투자자를 위한 무료 금융 계산기. 주식 물타기(평단가), 연봉 실수령액(2026년 4대보험·소득세), 배당금 세후 수령액, 대출이자(원리금균등·원금균등·만기일시), 퇴직금을 브라우저에서 바로 계산합니다. 회원가입·개인정보 입력 없음.">
+<meta name="keywords" content="물타기 계산기, 평단가 계산기, 연봉 실수령액 계산기, 배당금 계산기, 대출이자 계산기, 퇴직금 계산기, 2026 4대보험 요율">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="스마트 계산기">
+<meta name="theme-color" content="#0f1b33">
+<link rel="canonical" href="https://kenso8988-seo.github.io/smart-calc-kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스마트 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="금융 계산기 5종 — 물타기·연봉 실수령액·배당금·대출이자·퇴직금">
+<meta property="og:description" content="직장인·투자자를 위한 무료 금융 계산기 모음. 2026년 4대보험 요율과 세율을 반영해 브라우저에서 바로 계산합니다.">
+<meta property="og:url" content="https://kenso8988-seo.github.io/smart-calc-kr/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kenso8988-seo.github.io/smart-calc-kr/#website",
+      "url": "https://kenso8988-seo.github.io/smart-calc-kr/",
+      "name": "스마트 계산기",
+      "description": "직장인과 투자자를 위한 무료 금융 계산기 모음",
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "스마트 계산기 — 금융 계산기 5종",
+      "url": "https://kenso8988-seo.github.io/smart-calc-kr/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "자바스크립트가 켜진 최신 웹 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "주식 물타기·평단가, 연봉 실수령액, 배당금, 대출이자, 퇴직금을 계산하는 무료 웹 계산기입니다. 모든 계산은 사용자의 브라우저에서만 이루어집니다."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "물타기 후 평단가는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "새 평단가 = (기존 보유 수량 × 기존 평단가 + 추가 매수 수량 × 추가 매수 단가) ÷ (기존 보유 수량 + 추가 매수 수량)입니다. 즉 총 매입금액을 총 보유 수량으로 나눈 값입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "본전 회복 필요 상승률은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "물타기로 낮아진 새 평단가까지 주가가 다시 올라야 하는 비율입니다. (새 평단가 ÷ 현재가 − 1) × 100으로 계산하며, 현재가를 입력하지 않으면 추가 매수 단가를 기준으로 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 4대보험 근로자 부담률은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험(실업급여) 0.9%입니다. 산재보험은 전액 사업주가 부담하므로 급여에서 공제되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "연봉 실수령액 계산에 식대 비과세도 반영되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 월 20만원까지 비과세인 식대를 입력하면 과세대상 급여에서 제외하고 4대보험과 소득세를 계산합니다. 한도를 넘는 금액은 과세 대상에 포함됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당소득세는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내 상장주식 배당금에는 소득세 14%와 지방소득세 1.4%를 합한 15.4%가 원천징수됩니다. 이 계산기는 세전 배당금에서 15.4%를 차감한 세후 금액을 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "금융소득이 2,000만원을 넘으면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자·배당 등 금융소득이 연 2,000만원을 넘으면 다른 소득과 합산해 종합과세됩니다. 이 계산기의 15.4% 원천징수 결과는 종합과세 전 금액이므로, 초과가 예상되면 세무 전문가와 상담하는 것이 좋습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "원리금균등과 원금균등은 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원리금균등은 매달 갚는 총액이 같고, 원금균등은 매달 갚는 원금이 같아 초기 상환액이 많습니다. 원금이 빨리 줄어드는 원금균등의 총 이자가 더 적습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "만기일시상환은 어떻게 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "만기까지 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 매달 이자는 원금 × 연이율 ÷ 12이고, 마지막 달에는 원금과 그 달 이자를 함께 갚습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금 계산 공식은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 일수로 나눈 금액입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "1년 미만 근무하면 퇴직금을 받을 수 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "근로자퇴직급여 보장법상 계속 근로기간이 1년 이상이어야 법정 퇴직금이 발생합니다. 다만 회사 규정이나 근로계약에서 더 유리하게 정했다면 그에 따릅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과를 저장하거나 전송하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 사용자의 브라우저 안에서만 실행되며 입력값은 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력값도 남지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="스마트 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">스마트 계산기<small>직장인·투자자 금융 계산기</small></span>
+    </a>
+    <nav class="site-nav" aria-label="계산기 바로가기">
+      <a href="#avg">물타기</a>
+      <a href="#salary">연봉 실수령액</a>
+      <a href="#dividend">배당금</a>
+      <a href="#loan">대출이자</a>
+      <a href="#severance">퇴직금</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">2026년 기준 요율 반영 · 무료 · 회원가입 없음</p>
+      <h1>돈 계산, 30초면 끝납니다</h1>
+      <p class="hero-lede">
+        주식 평단가부터 연봉 실수령액, 배당금, 대출이자, 퇴직금까지.
+        직장인과 투자자가 가장 자주 찾는 다섯 가지 계산을 한 페이지에 모았습니다.
+        모든 계산은 <strong>브라우저 안에서만</strong> 이루어지고 입력값은 어디로도 전송되지 않습니다.
+      </p>
+      <ul class="hero-links">
+        <li><a href="#avg">주식 물타기·평단가</a></li>
+        <li><a href="#salary">연봉 실수령액</a></li>
+        <li><a href="#dividend">배당금</a></li>
+        <li><a href="#loan">대출이자</a></li>
+        <li><a href="#severance">퇴직금</a></li>
+      </ul>
+      <p class="hero-note">계산 결과는 참고용 추정치입니다. 실제 금액은 급여명세서·금융기관 안내·세무 전문가 확인을 함께 이용하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 1. 평단가 / 물타기 ============================ -->
+  <section class="calc-section" id="avg">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">주식 · 투자</p>
+        <h2>주식 물타기 · 평단가 계산기</h2>
+        <p class="lede">보유 중인 수량과 평단가에 추가 매수분을 더해, 새 평균단가와 본전까지 필요한 상승률을 계산합니다.</p>
+      </div>
+
+      <div class="calculator">
+        <form class="calc-form" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">보유 수량</span>
+              <span class="input-wrap">
+                <input id="avg-qty" data-comma inputmode="numeric" autocomplete="off" value="100" aria-label="보유 수량">
+                <span class="unit">주</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">보유 평단가</span>
+              <span class="input-wrap">
+                <input id="avg-price" data-comma inputmode="numeric" autocomplete="off" value="50,000" aria-label="보유 평단가">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">추가 매수 수량</span>
+              <span class="input-wrap">
+                <input id="avg-add-qty" data-comma inputmode="numeric" autocomplete="off" value="100" aria-label="추가 매수 수량">
+                <span class="unit">주</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">추가 매수 단가</span>
+              <span class="input-wrap">
+                <input id="avg-add-price" data-comma inputmode="numeric" autocomplete="off" value="40,000" aria-label="추가 매수 단가">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <label class="field field-wide">
+              <span class="field-label">현재가 <em>(선택)</em></span>
+              <span class="input-wrap">
+                <input id="avg-current" data-comma inputmode="numeric" autocomplete="off" value="45,000" aria-label="현재가">
+                <span class="unit">원</span>
+              </span>
+              <span class="field-help">입력하면 평가손익과 현재가 기준 본전 상승률을 함께 보여 줍니다.</span>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">계산하기</button>
+            <button type="button" class="btn ghost" data-reset="avg">초기화</button>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <div class="hero-result">
+            <span class="hero-label">새 평균단가</span>
+            <strong id="avg-new">—</strong>
+            <span id="avg-new-sub" class="hero-sub">수량을 입력해 주세요</span>
+          </div>
+          <dl class="result-list">
+            <div><dt>기존 투자금</dt><dd id="avg-old">—</dd></div>
+            <div><dt>추가 투자금</dt><dd id="avg-add">—</dd></div>
+            <div><dt>총 투자금</dt><dd id="avg-total" class="value strong">—</dd></div>
+            <div><dt>총 보유 수량</dt><dd id="avg-qty-total">—</dd></div>
+            <div><dt>평단가 변화</dt><dd id="avg-change" class="value">—</dd></div>
+            <div><dt id="avg-base-label">추가 매수 단가 기준 본전 회복 필요 상승률</dt><dd id="avg-breakeven" class="value strong">—</dd></div>
+            <div><dt>현재가 기준 평가금액</dt><dd id="avg-eval">—</dd></div>
+            <div><dt>평가손익(수익률)</dt><dd id="avg-pl" class="value">—</dd></div>
+          </dl>
+          <p class="result-note">수수료·세금은 반영하지 않은 단순 계산입니다.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3>평단가와 물타기, 정확히 무엇인가요?</h3>
+        <p>평단가(평균단가)는 같은 종목을 여러 번에 나누어 매수했을 때, 전체 매입금액을 전체 수량으로 나눈 1주당 평균 매입 가격입니다. 예를 들어 5만원에 100주를 산 뒤 4만원에 100주를 더 사면 총 900만원으로 200주를 보유하게 되므로 평단가는 4만5천원으로 낮아집니다. 이렇게 주가가 내렸을 때 추가 매수로 평균 매입 단가를 낮추는 것을 흔히 <strong>물타기</strong>라고 부릅니다.</p>
+        <h3>계산 공식</h3>
+        <p>새 평단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 추가 단가) ÷ (기존 수량 + 추가 수량)입니다. 본전 회복 필요 상승률은 새 평단가까지 주가가 다시 올라야 하는 비율로, (새 평단가 ÷ 현재가 − 1) × 100으로 구합니다. 현재가를 입력하지 않으면 방금 매수한 추가 매수 단가를 기준으로 계산합니다.</p>
+        <h3>물타기 전에 꼭 확인할 점</h3>
+        <ul>
+          <li><strong>평단가가 낮아져도 손실 금액이 줄어드는 것은 아닙니다.</strong> 총 투자금이 늘어나므로 주가가 더 떨어지면 손실액은 오히려 커집니다.</li>
+          <li><strong>본전 상승률이 줄어드는 효과는 수량이 많을수록 커집니다.</strong> 같은 금액을 넣더라도 기존 보유 수량이 적을 때 평단가가 더 크게 내려갑니다.</li>
+          <li><strong>기업의 실적과 사업 전망이 훼손된 하락인지</strong>를 먼저 확인하세요. 단순한 가격 하락이 아닌 가치 훼손이라면 물타기는 위험을 키우는 선택이 될 수 있습니다.</li>
+          <li>분할 매수 계획을 미리 세우고, 한 번에 투입할 금액의 상한을 정해 두는 것이 안전합니다.</li>
+        </ul>
+      </div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>물타기 후 평단가는 어떻게 계산하나요?</summary>
+          <p>총 매입금액을 총 보유 수량으로 나눕니다. (기존 수량 × 기존 평단가 + 추가 수량 × 추가 단가) ÷ (기존 수량 + 추가 수량)이며, 위 계산기가 같은 공식을 사용합니다.</p>
+        </details>
+        <details>
+          <summary>본전 회복 필요 상승률은 무엇인가요?</summary>
+          <p>물타기로 낮아진 새 평단가까지 주가가 다시 올라야 하는 비율입니다. 현재가를 기준으로 (새 평단가 ÷ 현재가 − 1) × 100으로 계산합니다. 현재가가 새 평단가보다 낮으면 양수, 높으면 음수로 표시됩니다.</p>
+        </details>
+        <details>
+          <summary>수수료와 세금도 반영되나요?</summary>
+          <p>반영하지 않습니다. 실제 매매에는 위탁 수수료와 증권거래세(매도 시)가 붙어 평단가와 손익이 조금 달라질 수 있습니다. 장기 투자에서는 그 차이가 크지 않지만, 자주 매매한다면 따로 계산하는 것이 좋습니다.</p>
+        </details>
+        <details>
+          <summary>보유 수량이 0이어도 계산할 수 있나요?</summary>
+          <p>가능합니다. 신규 매수만 입력하면 추가 매수 단가가 그대로 평단가가 되고, 총 투자금과 평가손익을 확인할 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 2. 연봉 실수령액 ============================ -->
+  <section class="calc-section alt" id="salary">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">직장인 · 급여</p>
+        <h2>연봉 실수령액 계산기</h2>
+        <p class="lede">연봉과 비과세 식대, 부양가족 수를 입력하면 2026년 4대보험료와 소득세를 반영한 월 실수령액을 계산합니다.</p>
+      </div>
+
+      <div class="calculator">
+        <form class="calc-form" novalidate>
+          <div class="field-grid">
+            <label class="field field-wide">
+              <span class="field-label">연봉 (세전)</span>
+              <span class="input-wrap">
+                <input id="sal-annual" data-comma inputmode="numeric" autocomplete="off" value="40,000,000" aria-label="연봉">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">비과세 식대 (월)</span>
+              <span class="input-wrap">
+                <input id="sal-meal" data-comma inputmode="numeric" autocomplete="off" value="200,000" aria-label="비과세 식대 월액">
+                <span class="unit">원</span>
+              </span>
+              <span class="field-help">월 20만원까지 비과세</span>
+            </label>
+            <label class="field">
+              <span class="field-label">부양가족 수 <em>(본인 포함)</em></span>
+              <span class="input-wrap">
+                <input id="sal-deps" inputmode="numeric" autocomplete="off" value="1" aria-label="부양가족 수">
+                <span class="unit">명</span>
+              </span>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">계산하기</button>
+            <button type="button" class="btn ghost" data-reset="salary">초기화</button>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <div class="hero-result">
+            <span class="hero-label">월 실수령액</span>
+            <strong id="sal-net-month">—</strong>
+            <span id="sal-net-year" class="hero-sub">연 실수령액 —</span>
+          </div>
+          <dl class="result-list">
+            <div><dt>국민연금 (4.75%)</dt><dd id="sal-pension">—</dd></div>
+            <div><dt>건강보험 (3.595%)</dt><dd id="sal-health">—</dd></div>
+            <div><dt>장기요양보험 (건보료 × 13.14%)</dt><dd id="sal-ltc">—</dd></div>
+            <div><dt>고용보험 (0.9%)</dt><dd id="sal-employment">—</dd></div>
+            <div><dt>4대보험 합계 (월)</dt><dd id="sal-insurance" class="value strong">—</dd></div>
+            <div><dt>소득세 (월)</dt><dd id="sal-income-tax">—</dd></div>
+            <div><dt>지방소득세 (월)</dt><dd id="sal-local-tax">—</dd></div>
+            <div><dt>공제 합계 (월)</dt><dd id="sal-total-deduct" class="value strong">—</dd></div>
+            <div><dt>과세표준 (연)</dt><dd id="sal-taxbase">—</dd></div>
+            <div><dt>연간 소득세 + 지방소득세</dt><dd id="sal-total-tax">—</dd></div>
+          </dl>
+          <p class="result-note">연말정산 공제(카드·의료비·보험료 등)는 반영하지 않은 추정치입니다.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3>실수령액은 어떤 순서로 계산되나요?</h3>
+        <p>급여명세서의 공제 항목은 크게 <strong>4대보험</strong>과 <strong>세금</strong>으로 나뉩니다. 먼저 연봉에서 비과세 항목(식대 등)을 뺀 과세대상 급여를 구하고, 여기에 4대보험 근로자 부담률을 적용합니다. 이어서 근로소득공제·인적공제·연금보험료공제 등 소득공제를 차감해 과세표준을 만들고, 기본세율과 근로소득세액공제를 적용해 소득세를 계산한 뒤 지방소득세(소득세의 10%)를 더합니다. 연봉에서 이 모든 공제를 뺀 금액이 1년 실수령액이고, 이를 12로 나눈 값이 월 실수령액입니다.</p>
+
+        <h3>2026년 4대보험 근로자 부담률</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>2026년 기준 근로자 부담률</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">근로자 부담률</th><th scope="col">비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>국민연금</td><td>4.75%</td><td>총 9.5%를 노사가 절반씩 부담, 기준소득월액 상한 659만원</td></tr>
+              <tr><td>건강보험</td><td>3.595%</td><td>총 7.19%의 절반</td></tr>
+              <tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td>건강보험료에 곱해 계산</td></tr>
+              <tr><td>고용보험(실업급여)</td><td>0.9%</td><td>총 1.8%의 절반, 고용안정분은 사업주 부담</td></tr>
+              <tr><td>산재보험</td><td>0%</td><td>전액 사업주 부담</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>2026년에는 국민연금 총 요율이 9.0%에서 9.5%로, 건강보험 총 요율이 7.19%로 인상되었습니다. 국민연금 기준소득월액 상한은 2026년 7월부터 659만원이 적용되어, 월급이 그보다 많아도 국민연금은 659만원을 기준으로 계산합니다.</p>
+
+        <h3>소득세와 근로소득세액공제</h3>
+        <p>근로소득공제는 총급여 구간에 따라 70%에서 2%까지 차등 적용되고(한도 2,000만원), 본인과 부양가족 1인당 150만원의 기본공제, 근로자가 낸 국민연금 전액, 표준세액공제 13만원이 과세표준에서 빠집니다. 산출된 세액에서는 근로소득세액공제를 빼는데, 산출세액이 130만원 이하이면 55%, 초과하면 71만 5천원에 초과분의 30%를 더한 금액을 공제하며 총급여에 따라 한도가 있습니다. 실제 회사는 이 연간 계산을 12분의 1로 나눠 매달 원천징수하고, 다음 해 2월 연말정산에서 정산합니다.</p>
+
+        <h3>계산 결과가 급여명세서와 다른 이유</h3>
+        <p>이 계산기는 4대보험료와 소득세의 구조를 그대로 따르지만, 회사가 실제로 떼는 금액은 국세청 <strong>근로소득 간이세액표</strong>를 기준으로 하므로 몇만원의 차이가 날 수 있습니다. 또한 신용카드·의료비·보험료·자녀·월세 같은 연말정산 공제, 상여금 지급 시점, 보수월액 정산, 두루누리 지원 등은 반영하지 않았습니다. 정확한 금액은 급여명세서와 국세청 홈택스의 연말정산 결과로 확인하세요.</p>
+      </div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>2026년 4대보험 요율은 어떻게 되나요?</summary>
+          <p>근로자 부담 기준으로 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 2025년(국민연금 4.5%, 건강보험 3.545%)보다 조금 올랐습니다.</p>
+        </details>
+        <details>
+          <summary>식대 비과세는 얼마까지인가요?</summary>
+          <p>현행 제도에서 월 20만원까지 비과세입니다. 이 계산기는 입력한 식대 중 월 20만원까지만 비과세로 처리하고, 초과분은 과세대상 급여에 포함합니다.</p>
+        </details>
+        <details>
+          <summary>부양가족 수는 어떻게 세야 하나요?</summary>
+          <p>본인을 포함해 기본공제 대상이 되는 가족 수를 입력합니다. 배우자, 20세 이하 자녀, 60세 이상 부모 등이 해당하며, 소득 요건(연 100만원 이하 등)을 충족해야 합니다. 부양가족이 늘면 공제가 커져 소득세가 줄어듭니다.</p>
+        </details>
+        <details>
+          <summary>왜 계산 결과와 실제 급여가 다른가요?</summary>
+          <p>회사는 간이세액표로 매달 원천징수하고 연말정산에서 정산하기 때문입니다. 카드·의료비·연금계좌·월세 세액공제와 상여금 지급 시점도 결과를 바꿉니다. 이 계산기는 공제 항목을 단순화한 추정치로 활용하세요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 3. 배당금 ============================ -->
+  <section class="calc-section" id="dividend">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">주식 · 배당</p>
+        <h2>배당금 계산기</h2>
+        <p class="lede">투자금과 배당수익률, 또는 주가·보유수량·주당배당금으로 세전·세후 연간 배당금과 월 환산 금액을 계산합니다.</p>
+      </div>
+
+      <div class="calculator">
+        <form class="calc-form" novalidate>
+          <div class="mode-tabs" role="tablist" aria-label="배당금 입력 방식">
+            <button type="button" class="mode-tab is-active" data-div-mode="amount" role="tab" aria-selected="true">투자금 + 배당수익률</button>
+            <button type="button" class="mode-tab" data-div-mode="shares" role="tab" aria-selected="false">주가 + 수량 + 주당배당금</button>
+          </div>
+
+          <div class="field-grid" data-div-fields="amount">
+            <label class="field">
+              <span class="field-label">투자금액</span>
+              <span class="input-wrap">
+                <input id="div-amount" data-comma inputmode="numeric" autocomplete="off" value="10,000,000" aria-label="투자금액">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">배당수익률 (연)</span>
+              <span class="input-wrap">
+                <input id="div-yield" inputmode="decimal" autocomplete="off" value="4.5" aria-label="배당수익률">
+                <span class="unit">%</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field-grid" data-div-fields="shares" hidden>
+            <label class="field">
+              <span class="field-label">주가</span>
+              <span class="input-wrap">
+                <input id="div-price" data-comma inputmode="numeric" autocomplete="off" value="50,000" aria-label="주가">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">보유 수량</span>
+              <span class="input-wrap">
+                <input id="div-shares" data-comma inputmode="numeric" autocomplete="off" value="200" aria-label="보유 수량">
+                <span class="unit">주</span>
+              </span>
+            </label>
+            <label class="field field-wide">
+              <span class="field-label">주당배당금 (연간, DPS)</span>
+              <span class="input-wrap">
+                <input id="div-dps" data-comma inputmode="numeric" autocomplete="off" value="1,200" aria-label="주당배당금">
+                <span class="unit">원</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">계산하기</button>
+            <button type="button" class="btn ghost" data-reset="dividend">초기화</button>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <div class="hero-result">
+            <span class="hero-label">세후 연간 배당금</span>
+            <strong id="div-net-year">—</strong>
+            <span id="div-net-year-sub" class="hero-sub">배당소득세 15.4% 차감 후</span>
+          </div>
+          <dl class="result-list">
+            <div><dt id="div-invested-label">투자금액</dt><dd id="div-invested">—</dd></div>
+            <div><dt>세전 연간 배당금</dt><dd id="div-gross-year">—</dd></div>
+            <div><dt>세전 월 배당금</dt><dd id="div-gross-month">—</dd></div>
+            <div><dt>배당소득세 (15.4%)</dt><dd id="div-tax">—</dd></div>
+            <div><dt>세후 월 배당금</dt><dd id="div-net-month" class="value strong">—</dd></div>
+            <div><dt>배당수익률</dt><dd id="div-yield" class="value">—</dd></div>
+          </dl>
+          <p class="result-note">국내 상장주식 기준 15.4% 원천징수. 금융소득 2,000만원 초과 시 종합과세 대상입니다.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3>배당수익률과 배당금의 관계</h3>
+        <p>배당수익률은 주가 대비 1년간 받는 배당금의 비율입니다. 주가가 5만원이고 주당배당금이 1,200원이면 배당수익률은 2.4%이며, 1억원을 투자했다면 세전 배당금은 연 240만원이 됩니다. 배당수익률이 높다고 무조건 좋은 것은 아닙니다. 주가가 급락해서 수익률이 높아 보이는 경우도 있으므로, 배당을 계속 지급할 수 있는 이익과 현금흐름이 있는지 함께 확인해야 합니다.</p>
+        <h3>배당소득세 15.4%</h3>
+        <p>국내 상장법인이 지급하는 배당금에는 소득세 14%와 지방소득세 1.4%를 합한 <strong>15.4%</strong>가 원천징수됩니다. 세전 배당금 100만원이라면 세금 15조 4천원을 뺀 84만 6천원이 계좌에 들어옵니다. 이 계산기는 이 원천징수만 반영하며, 연간 금융소득(이자+배당)이 2,000만원을 넘으면 다른 소득과 합산해 종합과세되므로 세율이 달라질 수 있습니다.</p>
+        <h3>월 배당으로 환산해 보기</h3>
+        <p>연간 배당금을 12로 나누면 월평균 배당금을 알 수 있습니다. 다만 국내 기업의 배당은 대부분 12월 결산 후 3~4월에 몰려 지급되므로, 실제 입금은 연 1~2회에 집중됩니다. 매달 배당을 받고 싶다면 배당 지급 월이 다른 종목을 함께 담거나 분배금을 매달 주는 ETF·리츠를 활용하는 방법이 있습니다.</p>
+        <h3>절세 계좌를 함께 고려하세요</h3>
+        <p>ISA(개인종합자산관리계좌)나 연금저축·IRP에서는 배당과 이자에 대한 과세가 이연되거나 낮은 세율로 분리과세됩니다. 다만 계좌별 납입 한도와 의무 보유 기간, 중도 해지 시 불이익이 있으므로 본인의 투자 기간에 맞춰 선택해야 합니다.</p>
+      </div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>배당소득세는 얼마인가요?</summary>
+          <p>국내 상장주식 배당금은 소득세 14%와 지방소득세 1.4%, 합계 15.4%가 원천징수됩니다. 미국 주식 배당은 현지에서 15%가 원천징수된 뒤 국내에서 추가 과세가 이뤄질 수 있어 국가와 계좌에 따라 달라집니다.</p>
+        </details>
+        <details>
+          <summary>배당수익률은 어떻게 계산하나요?</summary>
+          <p>주당배당금 ÷ 주가 × 100입니다. 예를 들어 주가 5만원, 주당배당금 1,200원이면 2.4%입니다. 매수 단가가 아니라 현재가를 기준으로 계산하는 것이 일반적입니다.</p>
+        </details>
+        <details>
+          <summary>월 배당금은 어떻게 계산하나요?</summary>
+          <p>연간 배당금을 12로 나눈 평균값입니다. 실제 지급 시기는 기업의 배당 결정에 따라 다르며, 국내 주식은 보통 3~4월에 집중됩니다.</p>
+        </details>
+        <details>
+          <summary>금융소득 2,000만원을 넘으면 어떻게 되나요?</summary>
+          <p>이자와 배당을 합한 금융소득이 연 2,000만원을 넘으면 금융소득종합과세 대상이 되어 근로소득 등 다른 소득과 합산해 누진세율로 과세됩니다. 이 계산기의 15.4% 결과는 그 이전 단계의 원천징수 금액입니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 4. 대출이자 ============================ -->
+  <section class="calc-section alt" id="loan">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">대출 · 상환</p>
+        <h2>대출이자 계산기</h2>
+        <p class="lede">대출원금과 연이율, 기간, 상환방식을 입력하면 월 상환액과 총 이자, 총 상환액을 계산합니다.</p>
+      </div>
+
+      <div class="calculator">
+        <form class="calc-form" novalidate>
+          <div class="field-grid">
+            <label class="field field-wide">
+              <span class="field-label">대출원금</span>
+              <span class="input-wrap">
+                <input id="ln-principal" data-comma inputmode="numeric" autocomplete="off" value="300,000,000" aria-label="대출원금">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">연이율</span>
+              <span class="input-wrap">
+                <input id="ln-rate" inputmode="decimal" autocomplete="off" value="4.5" aria-label="연이율">
+                <span class="unit">%</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">대출 기간</span>
+              <span class="input-wrap">
+                <input id="ln-term" inputmode="numeric" autocomplete="off" value="30" aria-label="대출 기간">
+                <select id="ln-unit" class="unit-select" aria-label="기간 단위">
+                  <option value="year" selected>년</option>
+                  <option value="month">개월</option>
+                </select>
+              </span>
+            </label>
+            <label class="field field-wide">
+              <span class="field-label">상환방식</span>
+              <span class="input-wrap">
+                <select id="ln-method" class="select" aria-label="상환방식">
+                  <option value="equalPayment" selected>원리금균등분할상환</option>
+                  <option value="equalPrincipal">원금균등분할상환</option>
+                  <option value="interestOnly">만기일시상환</option>
+                </select>
+              </span>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">계산하기</button>
+            <button type="button" class="btn ghost" data-reset="loan">초기화</button>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <div class="hero-result">
+            <span class="hero-label" id="ln-monthly-label">월 상환액</span>
+            <strong id="ln-monthly">—</strong>
+            <span id="ln-monthly-sub" class="hero-sub">원리금균등분할상환</span>
+          </div>
+          <dl class="result-list">
+            <div><dt>첫 달 상환액</dt><dd id="ln-first">—</dd></div>
+            <div><dt>마지막 달 상환액</dt><dd id="ln-last">—</dd></div>
+            <div><dt>총 이자</dt><dd id="ln-interest" class="value strong">—</dd></div>
+            <div><dt>총 상환액 (원금 + 이자)</dt><dd id="ln-total">—</dd></div>
+            <div><dt>원금 대비 이자 비율</dt><dd id="ln-ratio">—</dd></div>
+            <div><dt>대출원금</dt><dd id="ln-principal-out">—</dd></div>
+            <div><dt>연이율</dt><dd id="ln-rate-out">—</dd></div>
+          </dl>
+          <p class="result-note">중도상환수수료, 인지세, 근저당 설정비용은 제외한 계산입니다.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3>상환방식에 따라 총 이자가 달라집니다</h3>
+        <p>같은 원금과 금리라도 빌린 돈을 얼마나 빨리 갚는지에 따라 이자 총액이 크게 달라집니다. <strong>원리금균등분할상환</strong>은 매달 갚는 총액이 일정해 가계 부담이 예측 가능하고, <strong>원금균등분할상환</strong>은 매달 같은 원금을 갚아 초기 부담이 크지만 원금이 빨리 줄어 총 이자가 가장 적습니다. <strong>만기일시상환</strong>은 기간 내내 이자만 내다가 만기에 원금을 한꺼번에 갚는 방식으로, 매달 부담은 적지만 총 이자가 가장 많고 만기 시 자금 마련 부담이 큽니다.</p>
+        <h3>계산식</h3>
+        <p>원리금균등 월 상환액 = 원금 × 월이율 × (1 + 월이율)<sup>n</sup> ÷ ((1 + 월이율)<sup>n</sup> − 1)입니다. 월이율은 연이율 ÷ 12, n은 총 개월 수입니다. 원금균등은 매달 원금 ÷ n에 남은 원금의 이자를 더하고, 만기일시는 매달 원금 × 월이율의 이자만 냅니다.</p>
+        <h3>총 이자를 줄이는 방법</h3>
+        <ul>
+          <li><strong>기간을 줄이세요.</strong> 금리보다 기간이 총 이자에 미치는 영향이 큽니다. 30년과 20년은 같은 금리에서도 이자 차이가 수천만원에 이릅니다.</li>
+          <li><strong>중도상환을 활용하세요.</strong> 여유 자금이 생기면 중도상환수수료(보통 상환금액의 0.7~1.4%, 3년 후 면제)와 절감 이자를 비교해 판단합니다.</li>
+          <li><strong>금리 인하 요구권을 확인하세요.</strong> 취업·승진·소득 증가 등 신용 상태가 좋아졌다면 금리 인하를 요구할 수 있습니다.</li>
+          <li><strong>변동금리와 고정금리의 차이</strong>를 비교하세요. 이 계산기는 입력한 금리가 만기까지 같다고 가정합니다.</li>
+        </ul>
+      </div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+          <p>총 이자는 원금균등이 적지만 초기 상환 부담이 큽니다. 매달 나가는 돈을 일정하게 유지하고 싶다면 원리금균등, 여유가 있고 이자를 줄이고 싶다면 원금균등이 유리합니다.</p>
+        </details>
+        <details>
+          <summary>만기일시상환은 어떻게 계산되나요?</summary>
+          <p>매달 원금 × 연이율 ÷ 12의 이자만 내고, 마지막 달에 원금과 그 달 이자를 함께 갚습니다. 총 이자는 원금 × 월이율 × 개월 수입니다.</p>
+        </details>
+        <details>
+          <summary>총 이자는 어떻게 계산되나요?</summary>
+          <p>총 상환액에서 원금을 뺀 금액입니다. 원리금균등은 월 상환액 × 개월 수 − 원금, 원금균등은 원금 × 월이율 × (개월 수 + 1) ÷ 2, 만기일시는 원금 × 월이율 × 개월 수로 계산합니다.</p>
+        </details>
+        <details>
+          <summary>금리가 변동되면 결과가 달라지나요?</summary>
+          <p>네. 이 계산기는 입력한 연이율이 만기까지 유지된다고 가정합니다. 변동금리 대출은 기준금리가 바뀔 때마다 월 상환액과 총 이자가 달라지므로, 금리 상승·하락 시나리오를 각각 계산해 보는 것이 좋습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 5. 퇴직금 ============================ -->
+  <section class="calc-section" id="severance">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">직장인 · 퇴직</p>
+        <h2>퇴직금 계산기</h2>
+        <p class="lede">입사일과 퇴사일, 월 평균 급여와 연간 상여금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다.</p>
+      </div>
+
+      <div class="calculator">
+        <form class="calc-form" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">입사일</span>
+              <span class="input-wrap">
+                <input id="sv-start" type="date" autocomplete="off" value="2019-03-01" aria-label="입사일">
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">퇴사일</span>
+              <span class="input-wrap">
+                <input id="sv-end" type="date" autocomplete="off" aria-label="퇴사일">
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">월 평균 급여 (세전)</span>
+              <span class="input-wrap">
+                <input id="sv-pay" data-comma inputmode="numeric" autocomplete="off" value="3,500,000" aria-label="월 평균 급여">
+                <span class="unit">원</span>
+              </span>
+              <span class="field-help">기본급 + 고정수당의 월 평균</span>
+            </label>
+            <label class="field">
+              <span class="field-label">연간 상여금 총액</span>
+              <span class="input-wrap">
+                <input id="sv-bonus" data-comma inputmode="numeric" autocomplete="off" value="0" aria-label="연간 상여금 총액">
+                <span class="unit">원</span>
+              </span>
+              <span class="field-help">1년치 상여금 합계</span>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">계산하기</button>
+            <button type="button" class="btn ghost" data-reset="severance">초기화</button>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <div class="hero-result">
+            <span class="hero-label">예상 퇴직금 (세전)</span>
+            <strong id="sv-result">—</strong>
+            <span id="sv-result-sub" class="hero-sub">입사일과 퇴사일을 입력해 주세요</span>
+          </div>
+          <dl class="result-list">
+            <div><dt>근속일수</dt><dd id="sv-days">—</dd></div>
+            <div><dt>근속연수</dt><dd id="sv-years">—</dd></div>
+            <div><dt>1일 평균임금</dt><dd id="sv-daily">—</dd></div>
+            <div><dt>월 평균임금 (상여금 포함)</dt><dd id="sv-month-avg">—</dd></div>
+            <div><dt>지급 대상 여부</dt><dd id="sv-eligibility" class="value">—</dd></div>
+          </dl>
+          <p class="result-note">퇴직소득세와 지방소득세는 반영하지 않은 세전 금액입니다.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3>퇴직금 계산 공식</h3>
+        <p>법정 퇴직금은 <strong>1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong>로 계산합니다. 1일 평균임금은 퇴직 전 3개월 동안 지급된 임금 총액을 그 3개월의 총일수로 나눈 금액입니다. 이 계산기는 3개월을 91일로 보고, 월 급여와 연간 상여금의 3개월분을 합해 1일 평균임금을 구합니다. 근속 1년이면 약 한 달치 급여, 10년이면 약 열 달치 급여가 퇴직금이 되는 구조입니다.</p>
+        <h3>평균임금에 포함되는 항목</h3>
+        <p>평균임금에는 기본급뿐 아니라 정기적으로 지급된 수당(직책수당, 자격수당 등), 연차휴가 미사용 수당, 상여금, 식대 등 근로의 대가로 지급된 금품이 포함됩니다. 반면 실비 변상 성격의 출장비, 업무용 차량 유지비, 경조사비 등은 제외됩니다. 상여금은 1년치 총액을 12로 나눠 3개월분만 반영합니다.</p>
+        <h3>1년 미만 근속과 지급 요건</h3>
+        <p>근로자퇴직급여 보장법에 따라 계속 근로기간이 1년 이상이고 4주 평균 주 15시간 이상 일한 근로자에게 퇴직금이 발생합니다. 1년 미만이면 법정 퇴직금은 없지만, 회사가 규정이나 계약으로 더 유리한 조건을 정했다면 그에 따릅니다. 퇴직금은 퇴직일부터 14일 이내에 지급하는 것이 원칙이며, 당사자 합의로 기일을 연장할 수 있습니다.</p>
+        <h3>퇴직소득세와 IRP</h3>
+        <p>퇴직금은 근속연수와 환산급여에 따라 퇴직소득세가 부과되며, 지방소득세를 포함해 실제 수령액은 세전 금액보다 적습니다. 퇴직금을 IRP(개인형 퇴직연금) 계좌로 이체하면 과세가 연금 수령 시점까지 미뤄지고, 연금으로 나눠 받으면 세액공제와 저율 과세 혜택을 받을 수 있습니다. 정확한 퇴직소득세는 국세청 홈택스나 회계 담당자에게 확인하세요.</p>
+      </div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>퇴직금 계산 공식은 무엇인가요?</summary>
+          <p>퇴직금 = 1일 평균임금 × 30 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금 총액을 3개월 일수로 나눈 값입니다.</p>
+        </details>
+        <details>
+          <summary>상여금도 퇴직금에 반영되나요?</summary>
+          <p>네. 정기적으로 지급된 상여금은 평균임금에 포함됩니다. 연간 상여금 총액을 입력하면 3개월분(연간의 1/4)이 반영됩니다.</p>
+        </details>
+        <details>
+          <summary>1년 미만 근무했는데 퇴직금을 받을 수 있나요?</summary>
+          <p>법정 퇴직금은 계속 근로기간 1년 이상부터 발생합니다. 1년 미만이라면 회사 규정이나 근로계약에 별도 정함이 있는지 확인하세요.</p>
+        </details>
+        <details>
+          <summary>세금은 얼마나 떼나요?</summary>
+          <p>퇴직소득세는 근속연수와 환산급여에 따라 달라지며, 지방소득세 10%가 함께 부과됩니다. IRP로 이체하면 과세가 이연되므로, 세후 금액이 궁금하다면 국세청 홈택스의 퇴직소득세 계산을 함께 이용하세요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 사이트 소개 ============================ -->
+  <section class="info-section" id="about">
+    <div class="wrap">
+      <h2>스마트 계산기 소개</h2>
+      <p>스마트 계산기는 직장인과 투자자가 매일 마주치는 돈 계산을 빠르게 끝내기 위해 만든 무료 도구입니다. 월급명세서의 공제 내역이 궁금할 때, 물타기 후 평단가가 얼마인지 확인하고 싶을 때, 배당금으로 월 얼마를 받을 수 있는지 가늠할 때, 대출 상환방식을 비교할 때, 퇴직금을 미리 계산해 볼 때 필요한 계산을 한 페이지에 담았습니다.</p>
+      <p>회원가입도, 앱 설치도 필요 없습니다. 입력한 값은 서버로 전송되지 않고 브라우저 메모리에서만 계산되며, 페이지를 닫으면 남지 않습니다. 계산에 사용한 기준(2026년 4대보험 요율, 소득세율, 배당소득세율)은 각 계산기 아래 설명에 적어 두었습니다.</p>
+      <p>운영자가 직접 쓰는 디지털 생활 가이드는 <a href="https://easydigital-kr.blogspot.com/" target="_blank" rel="noopener">이지디지털 블로그</a>에서, 돈과 일에 관한 짧은 영상은 <a href="https://www.youtube.com/@jurini_window" target="_blank" rel="noopener">유튜브 채널</a>에서 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 개인정보처리방침 ============================ -->
+  <section class="info-section" id="privacy">
+    <div class="wrap">
+      <h2>개인정보처리방침</h2>
+      <p><strong>시행일: 2026년 12월 6일</strong></p>
+      <p>스마트 계산기(이하 "사이트")는 이용자의 개인정보를 소중히 여기며, 다음과 같이 처리 방침을 안내합니다.</p>
+      <h3>1. 수집하는 개인정보</h3>
+      <p>사이트는 회원가입, 로그인, 문의 접수 기능을 제공하지 않으며 이름·전화번호·주민등록번호·계좌번호 등 개인을 식별할 수 있는 정보를 수집하지 않습니다. 계산기에 입력한 금액, 날짜, 수량 등의 값은 이용자의 브라우저 안에서만 처리되고 서버로 전송되거나 저장되지 않습니다.</p>
+      <h3>2. 쿠키 및 광고</h3>
+      <p>사이트는 별도의 쿠키를 직접 설치하지 않습니다. 다만 사이트에 Google AdSense 등 제3자 광고가 게재되는 경우, Google을 비롯한 제3자 광고 사업자가 이용자의 브라우저에 쿠키를 저장하거나 웹 비콘을 사용해 이전 방문 기록에 기반한 광고를 제공할 수 있습니다. Google의 광고 쿠키 사용에 대한 자세한 내용과 맞춤 광고 중지 방법은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google 광고 정책</a>과 <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google 광고 설정</a>에서 확인할 수 있습니다. 이용자는 브라우저 설정에서 쿠키 저장을 거부할 수 있으며, 이 경우에도 계산 기능 이용에는 제한이 없습니다.</p>
+      <h3>3. 호스팅 및 접속 기록</h3>
+      <p>사이트는 GitHub Pages를 통해 제공됩니다. 호스팅 사업자인 GitHub는 서비스 운영과 보안을 위해 접속 IP, 브라우저 정보, 요청 시각 등 일반적인 서버 로그를 처리할 수 있으며, 이는 <a href="https://docs.github.com/ko/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보 보호정책</a>에 따릅니다.</p>
+      <h3>4. 개인정보의 제3자 제공</h3>
+      <p>사이트는 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하지 않습니다.</p>
+      <h3>5. 이용자의 권리</h3>
+      <p>이용자는 언제든지 브라우저의 쿠키 삭제 및 차단을 통해 광고 쿠키 사용을 거부할 수 있습니다.</p>
+      <h3>6. 문의</h3>
+      <p>개인정보 처리와 관련한 문의는 <a href="https://easydigital-kr.blogspot.com/" target="_blank" rel="noopener">이지디지털 블로그</a>를 통해 남겨 주시기 바랍니다.</p>
+      <p>본 방침은 법령이나 서비스 변경에 따라 개정될 수 있으며, 변경 시 이 페이지에 게시합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 면책 고지 ============================ -->
+  <section class="info-section" id="disclaimer">
+    <div class="wrap">
+      <h2>면책 고지</h2>
+      <p>이 사이트의 모든 계산 결과는 공개된 법령과 요율을 바탕으로 한 <strong>참고용 추정치</strong>입니다. 세무·법률·금융 자문이 아니며, 실제 금액과 다를 수 있습니다.</p>
+      <ul>
+        <li><strong>연봉 실수령액</strong>: 2026년 4대보험 요율과 소득세 기본세율, 근로소득공제, 기본공제, 표준세액공제, 근로소득세액공제를 반영한 근사치입니다. 회사가 적용하는 근로소득 간이세액표, 연말정산 공제(신용카드·의료비·보험료·자녀·월세 등), 보수월액 정산에 따라 실제 공제액은 달라집니다.</li>
+        <li><strong>배당금</strong>: 국내 상장주식의 15.4% 원천징수만 반영했습니다. 금융소득 종합과세, 해외 주식 원천징수, 계좌 유형별 과세는 반영하지 않았습니다.</li>
+        <li><strong>대출이자</strong>: 입력한 금리가 만기까지 동일하다고 가정하며, 중도상환수수료·인지세·근저당 설정비용·변동금리 조정은 제외했습니다.</li>
+        <li><strong>퇴직금</strong>: 3개월을 91일로 보고 계산한 세전 금액입니다. 실제 평균임금 산정에 포함되는 임금 항목과 3개월 일수, 퇴직소득세에 따라 달라질 수 있습니다.</li>
+        <li><strong>주식 평단가</strong>: 수수료와 세금을 반영하지 않았으며, 투자 판단의 근거로 사용할 수 없습니다. 투자에는 원금 손실의 위험이 있습니다.</li>
+      </ul>
+      <p>중요한 재무 결정을 내리기 전에는 급여명세서, 금융기관 상환 안내, 국세청 홈택스, 세무사·노무사 등 공식 자료와 전문가 확인을 함께 이용하시기 바랍니다. 사이트 운영자는 계산 결과의 이용으로 발생한 손실에 대해 책임을 지지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">₩</span>
+      <div>
+        <strong>스마트 계산기</strong>
+        <p>직장인·투자자를 위한 무료 금융 계산기</p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="바닥글 메뉴">
+      <a href="#avg">물타기 계산기</a>
+      <a href="#salary">연봉 실수령액</a>
+      <a href="#dividend">배당금 계산기</a>
+      <a href="#loan">대출이자 계산기</a>
+      <a href="#severance">퇴직금 계산기</a>
+      <a href="#privacy">개인정보처리방침</a>
+      <a href="#disclaimer">면책 고지</a>
+    </nav>
+    <div class="footer-meta">
+      <a href="https://easydigital-kr.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@jurini_window" target="_blank" rel="noopener">유튜브</a>
+      <span aria-hidden="true">·</span>
+      <span>© <span id="year">2026</span> 스마트 계산기</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

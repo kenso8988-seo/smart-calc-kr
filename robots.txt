@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kenso8988-seo.github.io/smart-calc-kr/sitemap.xml
