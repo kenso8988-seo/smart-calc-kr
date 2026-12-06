@@ -293,14 +293,20 @@
     var dailyAvg = monthAvgPay * 3 / 91;
     var retirementPay = dailyAvg * 30 * days / 365;
 
+    var error = null;
+    if (!start || !end) error = 'missing';
+    else if (end < start) error = 'order';
+    else if (days > 365 * 60) error = 'tooLong';
+
     return {
       days: days,
       years: days / 365,
       monthAvgPay: monthAvgPay,
       dailyAvg: dailyAvg,
-      pay: retirementPay,
+      pay: error ? 0 : retirementPay,
       eligible: days >= 365,
-      monthlyEquivalent: days > 0 ? retirementPay / (days / 30.4167) : 0
+      monthlyEquivalent: days > 0 ? retirementPay / (days / 30.4167) : 0,
+      error: error
     };
   }
 
@@ -507,7 +513,17 @@
     var endVal = readText('sv-end');
     var r = C.severance({ start: startVal, end: endVal, pay: read('sv-pay'), bonus: read('sv-bonus') });
 
-    setText('sv-result', r.days > 0 ? won(r.pay) : dash());
+    if (r.error) {
+      setText('sv-result', dash());
+      setText('sv-result-sub', r.error === 'order' ? '퇴사일이 입사일보다 빠릅니다'
+        : r.error === 'tooLong' ? '근속기간을 확인해 주세요 (60년 초과)'
+        : '입사일과 퇴사일을 입력해 주세요');
+      ['sv-days', 'sv-years', 'sv-daily', 'sv-month-avg', 'sv-eligibility'].forEach(function (id) { setText(id, dash()); });
+      setClass('sv-eligibility', 'value');
+      return;
+    }
+
+    setText('sv-result', won(r.pay));
     if (r.days > 0) {
       var years = Math.floor(r.days / 365);
       var restDays = r.days % 365;
