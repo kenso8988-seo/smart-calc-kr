@@ -26,6 +26,11 @@
   var PERSONAL_DEDUCTION = 1500000;   // 기본공제 1인당 150만원
   var STANDARD_DEDUCTION = 130000;    // 표준세액공제 13만원
 
+  // 해외주식 양도소득세 (2026년)
+  var OVERSEAS_DEDUCTION = 2500000;   // 양도소득 기본공제 (국내·국외주식 합산 연 250만원)
+  var OVERSEAS_RATE = 0.20;           // 국외주식 양도소득세율 20%
+  var OVERSEAS_LOCAL_RATE = 0.10;     // 지방소득세 = 양도소득세 × 10%
+
   // 종합소득세 기본세율 (2026년)
   var TAX_BRACKETS = [
     { upTo: 14000000, rate: 0.06, progressive: 0 },
@@ -212,7 +217,74 @@
   }
 
   /* ------------------------------------------------------------------
-   * 4. 대출이자
+   * 4. 해외주식 양도소득세
+   * ------------------------------------------------------------------ */
+  function overseasTax(input) {
+    var gain = num(input.gain);            // 연간 양도차익 (손익통산 후, 원화 환산)
+    var cost = Math.max(0, num(input.cost));
+    var income = gain - cost;              // 양도소득금액
+    var base = Math.max(0, income - OVERSEAS_DEDUCTION);
+    var deduction = income > 0 ? Math.min(OVERSEAS_DEDUCTION, income) : 0;
+    var incomeTax = base * OVERSEAS_RATE;
+    var localTax = incomeTax * OVERSEAS_LOCAL_RATE;
+    var totalTax = incomeTax + localTax;
+
+    return {
+      gain: gain,
+      cost: cost,
+      income: income,
+      deduction: deduction,
+      base: base,
+      incomeTax: incomeTax,
+      localTax: localTax,
+      totalTax: totalTax,
+      net: gain - cost - totalTax,
+      effectiveRate: gain > 0 ? (totalTax / gain) * 100 : 0,
+      isLoss: income < 0,
+      taxable: base > 0
+    };
+  }
+
+  /* ------------------------------------------------------------------
+   * 5. 복리·적립식 투자 수익률
+   * ------------------------------------------------------------------ */
+  function compound(input) {
+    var initial = Math.max(0, num(input.initial));
+    var monthly = Math.max(0, num(input.monthly));
+    var ratePct = Math.max(0, num(input.rate));
+    var years = clamp(Math.round(num(input.years)), 0, 60);
+    var months = years * 12;
+    var r = ratePct / 100 / 12;
+
+    var balance = initial;
+    var rows = [];
+    for (var y = 1; y <= years; y++) {
+      for (var m = 0; m < 12; m++) balance = balance * (1 + r) + monthly;
+      var paid = initial + monthly * 12 * y;
+      rows.push({ year: y, paid: paid, balance: balance, profit: balance - paid });
+    }
+
+    var totalPaid = initial + monthly * months;
+    var profit = balance - totalPaid;
+
+    return {
+      initial: initial,
+      monthly: monthly,
+      monthlyTotal: monthly * months,
+      ratePct: ratePct,
+      years: years,
+      months: months,
+      finalBalance: balance,
+      totalPaid: totalPaid,
+      profit: profit,
+      returnPct: totalPaid > 0 ? (profit / totalPaid) * 100 : 0,
+      multiple: totalPaid > 0 ? balance / totalPaid : 0,
+      rows: rows
+    };
+  }
+
+  /* ------------------------------------------------------------------
+   * 6. 대출이자
    * ------------------------------------------------------------------ */
   function loan(input) {
     var principal = Math.max(0, num(input.principal));
@@ -263,7 +335,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 5. 퇴직금
+   * 7. 퇴직금
    * ------------------------------------------------------------------ */
   function parseDate(value) {
     if (!value) return null;
@@ -315,6 +387,8 @@
     avgPrice: avgPrice,
     salary: salary,
     dividend: dividend,
+    overseasTax: overseasTax,
+    compound: compound,
     loan: loan,
     severance: severance,
     earnedIncomeDeduction: earnedIncomeDeduction,
@@ -473,7 +547,74 @@
     updateDividend();
   }
 
-  /* ---------------- 4. 대출이자 ---------------- */
+  /* ---------------- 4. 해외주식 양도소득세 ---------------- */
+  function updateOverseas() {
+    if (!hasValue('ot-gain')) {
+      setText('ot-tax-total', dash());
+      setText('ot-tax-sub', '연간 양도차익을 입력해 주세요');
+      ['ot-gain-out', 'ot-cost-out', 'ot-income', 'ot-deduction', 'ot-base', 'ot-income-tax', 'ot-local-tax', 'ot-net', 'ot-effective']
+        .forEach(function (id) { setText(id, dash()); });
+      setClass('ot-net', 'value strong');
+      return;
+    }
+
+    var r = C.overseasTax({ gain: read('ot-gain'), cost: read('ot-cost') });
+
+    setText('ot-tax-total', won(r.totalTax));
+    setText('ot-tax-sub', r.isLoss
+      ? '연간 손실 — 납부할 세액 없음'
+      : !r.taxable
+        ? '기본공제 250만원 이내 — 납부할 세액 없음 (신고 의무는 있음)'
+        : '과세표준 ' + won(r.base) + ' × 22%');
+    setText('ot-gain-out', won(r.gain));
+    setText('ot-cost-out', won(r.cost));
+    setText('ot-income', signedWon(r.income));
+    setText('ot-deduction', won(r.deduction));
+    setText('ot-base', won(r.base));
+    setText('ot-income-tax', won(r.incomeTax));
+    setText('ot-local-tax', won(r.localTax));
+    setText('ot-net', signedWon(r.net));
+    setClass('ot-net', 'value strong ' + (r.net >= 0 ? 'good' : 'bad'));
+    setText('ot-effective', r.gain > 0 ? r.effectiveRate.toFixed(2) + '%' : dash());
+  }
+
+  /* ---------------- 5. 복리·적립식 ---------------- */
+  function updateCompound() {
+    var r = C.compound({
+      initial: read('cp-initial'),
+      monthly: read('cp-monthly'),
+      rate: read('cp-rate'),
+      years: read('cp-years')
+    });
+
+    setText('cp-final', won(r.finalBalance));
+    setText('cp-final-sub', r.totalPaid > 0
+      ? '총 납입 ' + won(r.totalPaid) + ' · ' + r.years + '년(' + r.months + '개월) 후'
+      : '초기 투자금과 월 적립액을 입력해 주세요');
+    setText('cp-initial-out', won(r.initial));
+    setText('cp-monthly-total', won(r.monthlyTotal));
+    setText('cp-total-paid', won(r.totalPaid));
+    setText('cp-profit', signedWon(r.profit));
+    setClass('cp-profit', 'value ' + (r.profit >= 0 ? 'good' : 'bad'));
+    setText('cp-return', pct(r.returnPct));
+    setClass('cp-return', 'value ' + (r.returnPct >= 0 ? 'good' : 'bad'));
+    setText('cp-multiple', r.multiple > 0 ? r.multiple.toFixed(2) + '배' : dash());
+
+    var body = $('cp-table-body');
+    if (body) {
+      var html = '';
+      for (var i = 0; i < r.rows.length; i++) {
+        var row = r.rows[i];
+        html += '<tr><td>' + row.year + '년</td>'
+          + '<td>' + Math.round(row.paid).toLocaleString('ko-KR') + '</td>'
+          + '<td>' + Math.round(row.balance).toLocaleString('ko-KR') + '</td>'
+          + '<td>' + (row.profit > 0 ? '+' : '') + Math.round(row.profit).toLocaleString('ko-KR') + '</td></tr>';
+      }
+      body.innerHTML = html || '<tr><td colspan="4">투자 기간을 1년 이상 입력해 주세요</td></tr>';
+    }
+  }
+
+  /* ---------------- 6. 대출이자 ---------------- */
   function loanMonths() {
     var term = read('ln-term');
     var unit = readText('ln-unit');
@@ -503,7 +644,7 @@
     setText('ln-rate-out', r.ratePct.toFixed(2) + '%');
   }
 
-  /* ---------------- 5. 퇴직금 ---------------- */
+  /* ---------------- 7. 퇴직금 ---------------- */
   function fmtDate(d) {
     return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
   }
@@ -555,6 +696,8 @@
     bind(['avg-qty', 'avg-price', 'avg-add-qty', 'avg-add-price', 'avg-current'], updateAvg);
     bind(['sal-annual', 'sal-meal', 'sal-deps'], updateSalary);
     bind(['div-amount', 'div-yield-input', 'div-price', 'div-shares', 'div-dps'], updateDividend);
+    bind(['ot-gain', 'ot-cost'], updateOverseas);
+    bind(['cp-initial', 'cp-monthly', 'cp-rate', 'cp-years'], updateCompound);
     bind(['ln-principal', 'ln-rate', 'ln-term', 'ln-unit', 'ln-method'], updateLoan);
     bind(['sv-start', 'sv-end', 'sv-pay', 'sv-bonus'], updateSeverance);
 
@@ -581,6 +724,8 @@
           if (target === 'avg') updateAvg();
           if (target === 'salary') updateSalary();
           if (target === 'dividend') updateDividend();
+          if (target === 'overseas') updateOverseas();
+          if (target === 'compound') updateCompound();
           if (target === 'loan') updateLoan();
           if (target === 'severance') updateSeverance();
           if (target === 'severance') {
@@ -605,6 +750,8 @@
     updateAvg();
     updateSalary();
     updateDividend();
+    updateOverseas();
+    updateCompound();
     updateLoan();
     updateSeverance();
   }
