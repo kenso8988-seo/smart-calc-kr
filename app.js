@@ -24,7 +24,7 @@
   var PENSION_BASE_MAX = 6590000;     // 기준소득월액 상한 (2026.7~2027.6)
   var MEAL_FREE_LIMIT = 200000;       // 식대 비과세 한도 (월 20만원)
   var PERSONAL_DEDUCTION = 1500000;   // 기본공제 1인당 150만원
-  var STANDARD_DEDUCTION = 130000;    // 표준세액공제 13만원
+  var STANDARD_TAX_CREDIT = 130000;   // 표준세액공제 13만원 (산출세액에서 공제)
 
   // 해외주식 양도소득세 (2026년)
   var OVERSEAS_DEDUCTION = 2500000;   // 양도소득 기본공제 (국내·국외주식 합산 연 250만원)
@@ -144,10 +144,10 @@
     var deduction = earnedIncomeDeduction(gross);
     var personal = dependents * PERSONAL_DEDUCTION;
     var pensionYear = pension * 12; // 연금보험료공제: 근로자 부담 국민연금만
-    var taxBase = Math.max(0, gross - deduction - personal - pensionYear - STANDARD_DEDUCTION);
+    var taxBase = Math.max(0, gross - deduction - personal - pensionYear);
     var calculated = bracketTax(taxBase);
     var credit = earnedIncomeTaxCredit(calculated, gross);
-    var incomeTax = Math.max(0, calculated - credit);
+    var incomeTax = Math.max(0, calculated - credit - STANDARD_TAX_CREDIT);
     var localTax = incomeTax * RATE.localIncomeTax;
 
     var totalDeduction = insuranceYear + incomeTax + localTax;
