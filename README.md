@@ -4,6 +4,8 @@
 
 **Live:** https://kenso8988-seo.github.io/smart-calc-kr/
 
+**허브·가이드:** https://kenso8988-seo.github.io/ · 소개 `/about.html` · 문의 `/contact.html` · 개인정보처리방침 `/privacy.html` · 면책 고지 `/disclaimer.html`
+
 ## 계산기
 
 | 계산기 | 설명 |
@@ -18,7 +20,7 @@
 
 ## 파일 구성
 
-- `index.html` — 페이지 본문(계산기, 해설, FAQ, 개인정보처리방침, 면책 고지)
+- `index.html` — 페이지 본문(계산기, 해설, FAQ, 개인정보처리방침, 면책 고지). 상단·하단 메뉴에서 허브의 소개·문의·개인정보처리방침·면책 고지로 연결합니다.
 - `styles.css` — 스타일 (모바일 우선, 외부 라이브러리 없음)
 - `app.js` — 계산 로직 + 화면 연결 (의존성 없음)
 - `ads.txt` — Google AdSense 승인용
